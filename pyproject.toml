@@ -5,6 +5,7 @@ description = "Figgie simulator, trading bots, and a Bayesian market-making agen
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "matplotlib>=3.11.2",
     "numpy>=1.26",
 ]
 

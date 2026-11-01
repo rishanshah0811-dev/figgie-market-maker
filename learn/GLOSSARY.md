@@ -40,3 +40,15 @@ One line per term, in the order you meet them.
 - **Edge**: the gap between the price you trade at and what the thing is really worth.
 - **Fair value**: your best estimate of what something is worth. An average Figgie card is $5.
 - **Parallel processing**: splitting work across several CPU cores so it finishes faster.
+- **Probability**: a number from 0 to 1 for how likely something is.
+- **Prior**: what you believe before seeing the evidence (each layout 1/12).
+- **Likelihood**: how probable the evidence is if a given explanation is true.
+- **Posterior**: what you believe after seeing the evidence.
+- **Bayes' rule**: posterior ∝ likelihood × prior. Then rescale so it all adds to 1.
+- **C(n, k) / "n choose k"**: number of ways to pick k things from n, ignoring order.
+- **Hypergeometric**: probabilities for drawing without putting things back, like dealing cards.
+- **Calibration**: when you say p%, it happens p% of the time.
+- **Reliability diagram**: the chart that checks calibration (predicted vs observed).
+- **Brier score**: average of (prediction − outcome)². Lower is better. Guessing 25% everywhere scores 0.1875.
+- **Log loss**: average of −log(probability you gave the true answer). Punishes confident mistakes hard.
+- **Wilson interval**: a confidence interval for a proportion that never goes below 0 or above 1.
