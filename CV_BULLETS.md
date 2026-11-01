@@ -8,11 +8,11 @@ Three options, each in the form **action + method + scale + measured result**. P
 
 **B. The engineering (lead with scale)**
 
-> Engineered a seeded, multi-core Figgie simulator (per-suit order books, clear-on-trade matching, exact-fraction settlement) with 94 tests including property-based cash and card conservation checks, and ran 306,000 tournament games to compare 8 agent variants with 95% confidence intervals and bootstrap checks.
+> Engineered a seeded, multi-core Figgie simulator (per-suit order books, clear-on-trade matching, exact-fraction settlement) with 103 tests including property-based cash and card conservation checks, and ran 546,000 tournament games across 14 agent variants (including 5 spoofing attackers) with 95% confidence intervals and bootstrap checks.
 
 **C. The research rigour (lead with method)**
 
-> Designed a leak-free evaluation for trading bots (separate fitting, tuning and held-out seed ranges; paired ablations; a single locked held-out run; all 33 runs disclosed) and showed that reading opponents is worth +$5.19 per game against informed players but −$5.02 at a table with a random trader.
+> Designed a leak-free evaluation for trading bots (separate fitting, tuning and held-out seed ranges; paired ablations; a single locked held-out run; all 57 runs disclosed) and showed that reading opponents is worth +$5.19 per game against informed players but −$5.02 at a table with a random trader.
 
 ## Where each number comes from
 
@@ -21,15 +21,22 @@ Three options, each in the form **action + method + scale + measured result**. P
 | $3.68, $3.04–$4.33 | MyAgent minus CountingAgent, same seat and deals, held-out | `results/m6/final/final.json` → `my_minus_counting_paired` |
 | 10,000 | held-out games, seeds 1,000,000,000+ | `results/m6/final/final.json` → `games` |
 | 12 | possible deck layouts (4 choices of 12-suit × 3 of 8-suit) | `figgie/engine/cards.py`, `tests/test_cards.py` |
-| 94 | automated tests | `results/headline.json` → `scale.tests` |
-| 306,000 | tournament games simulated (logged runs + 4 baseline runs) | `results/headline.json` → `scale` |
-| 8 | distinct agent variants evaluated | `results/m6/variants.json` |
-| 33 | logged tournament runs | `results/m6/variants.json` |
+| 103 | automated tests | `results/headline.json` → `scale.tests` |
+| 546,000 | tournament games simulated (logged runs + 4 baseline runs) | `results/headline.json` → `scale` |
+| 14 | distinct agent variants evaluated, incl. attackers | `results/m6/variants.json` |
+| 57 | logged tournament runs | `results/m6/variants.json` |
 | +$5.19 / −$5.02 | value of reading opponents vs 3× Counting / mixed table | `results/m6/ablations.json` |
+
+## A fourth option, if you want to mention the attacker study
+
+> Stress-tested the agent with a purpose-built spoofing bot (fake bids/offers, trust farming) across 5 attacks × 10,000 paired games; spoofing cost the attacker $5.09–$11.49 per game while the target gained, and the best attack, re-tested on fresh seeds, left the attacker no edge (+$0.05, 95% CI −$0.38 to +$0.47).
+
+Source: `results/headline.json` → `exploitability`.
 
 ## If an interviewer asks "what would you do next?"
 
 - Model *joint* evidence instead of treating each player's prices as independent (naive Bayes is the biggest simplification).
 - Plan beyond one card: buying two goal cards can be worth more than twice one.
 - Work out why reading opponents costs trading profit at the mixed table (the report has a hypothesis, not proof).
-- Test against human play or bots that bluff, where the fitted opponent model may not transfer.
+- Spoofing failed here because quotes are firm. In a market where quotes can be pulled before anyone trades on them, the opponent model would need defences (for example, ignoring quotes that never trade).
+- Test against human play, where the fitted opponent model may not transfer.

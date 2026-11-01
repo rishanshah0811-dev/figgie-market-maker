@@ -70,16 +70,54 @@
       "high": 4.2992691640799965
     }
   },
+  "exploitability": {
+    "source": "results/exploit/{explore,confirm,beliefs}.json",
+    "games_per_matchup": 10000,
+    "attacks_tried": 5,
+    "fake_bid_attacker_gain": {
+      "mean": -5.09,
+      "low": -5.356272166948228,
+      "high": -4.823727833051771
+    },
+    "fake_bid_victim_effect": {
+      "mean": 1.2409,
+      "low": 1.0702709272316306,
+      "high": 1.4115290727683691
+    },
+    "all_tricks_attacker_gain": {
+      "mean": -11.4854,
+      "low": -12.047647526987868,
+      "high": -10.923152473012133
+    },
+    "all_tricks_victim_effect": {
+      "mean": 2.4757,
+      "low": 2.042915734018025,
+      "high": 2.9084842659819747
+    },
+    "best_attack": "trust farming",
+    "best_attack_gain_fresh_seeds": {
+      "mean": 0.0471,
+      "low": -0.3781818194136821,
+      "high": 0.4723818194136822
+    },
+    "best_attack_victim_effect_fresh_seeds": {
+      "mean": -0.4658,
+      "low": -0.8328334386704173,
+      "high": -0.09876656132958272
+    },
+    "victim_top_pick_clone": 0.5405,
+    "victim_top_pick_all_tricks": 0.5125
+  },
   "honesty": {
     "source": "results/m6/variants.json",
-    "tournament_runs_logged": 33,
-    "distinct_hero_agents": 8,
+    "tournament_runs_logged": 57,
+    "distinct_hero_agents": 14,
     "offline_settings_tried": 29,
     "held_out_runs": 5
   },
   "scale": {
     "source": "results/experiment_log.jsonl + results/m3/*.json",
-    "tournament_games_simulated": 306000,
-    "tests": 94
+    "tournament_games_simulated": 546000,
+    "tests": 103
   }
 }

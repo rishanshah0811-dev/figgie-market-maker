@@ -14,6 +14,7 @@ from typing import Any
 from figgie.agents.base import Agent
 from figgie.agents.baselines import NoiseTrader, RandomAgent
 from figgie.agents.counting import CountingAgent
+from figgie.agents.exploiter import ExploiterAgent
 from figgie.agents.my_agent import MyAgent
 
 _OFF = {"public_info": False, "inventory_skew": False, "adverse_selection": False}
@@ -31,6 +32,8 @@ REGISTRY: dict[str, Callable[..., Agent]] = {
     "my_no_public": partial(MyAgent, public_info=False),
     "my_no_skew": partial(MyAgent, inventory_skew=False),
     "my_no_as": partial(MyAgent, adverse_selection=False),
+    # Attacker: a MyAgent clone plus tricks (all off = exact clone).
+    "exploit": ExploiterAgent,
 }
 
 
@@ -60,6 +63,7 @@ __all__ = [
     "REGISTRY",
     "Agent",
     "CountingAgent",
+    "ExploiterAgent",
     "MyAgent",
     "NoiseTrader",
     "RandomAgent",

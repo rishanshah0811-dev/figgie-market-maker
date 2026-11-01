@@ -1,4 +1,4 @@
-.PHONY: headline screenshots web setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
+.PHONY: exploit headline screenshots web setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
 
 setup:
 	uv sync
@@ -57,3 +57,9 @@ headline:
 # Regenerate docs/img screenshots from a real round (needs Google Chrome).
 screenshots:
 	uv run python scripts/screenshots.py
+
+# Optional: attack MyAgent with spoofing bots (dev seeds), then confirm on fresh seeds 4e9+.
+exploit:
+	uv run python -m figgie.analysis.exploit explore
+	uv run python -m figgie.analysis.exploit beliefs --games 2000
+	uv run python -m figgie.analysis.exploit confirm

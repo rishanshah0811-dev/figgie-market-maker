@@ -49,6 +49,13 @@ def main() -> None:
     def part(field: str, agent: str) -> dict[str, float]:
         return next(r["value_of_part"] for r in abl[field] if r["agent"] == agent)
 
+    explore = load("exploit/explore.json")["tables"]
+    confirm = load("exploit/confirm.json")
+    ex_beliefs = load("exploit/beliefs.json")
+
+    def effect(tables: dict[str, Any], key: str, attack: str) -> dict[str, float]:
+        return next(r["effect_vs_clone"] for r in tables[key]["rows"] if r["attack"] == attack)
+
     out = {
         "held_out": {
             "source": "results/m6/final/final.json",
@@ -80,6 +87,24 @@ def main() -> None:
             "skew_vs_mixed": part("mixed (counting + noise + random)", "my_no_skew"),
             "adverse_selection_vs_counting": part("3x counting", "my_no_as"),
             "adverse_selection_vs_mixed": part("mixed (counting + noise + random)", "my_no_as"),
+        },
+        "exploitability": {
+            "source": "results/exploit/{explore,confirm,beliefs}.json",
+            "games_per_matchup": confirm["games"],
+            "attacks_tried": len(explore["A"]["rows"]) - 1,
+            "fake_bid_attacker_gain": effect(explore, "A", "fake bid"),
+            "fake_bid_victim_effect": effect(explore, "B", "fake bid"),
+            "all_tricks_attacker_gain": effect(explore, "A", "all tricks"),
+            "all_tricks_victim_effect": effect(explore, "B", "all tricks"),
+            "best_attack": confirm["chosen_from_explore"],
+            "best_attack_gain_fresh_seeds": effect(
+                confirm["tables"], "A", confirm["chosen_from_explore"]
+            ),
+            "best_attack_victim_effect_fresh_seeds": effect(
+                confirm["tables"], "B", confirm["chosen_from_explore"]
+            ),
+            "victim_top_pick_clone": ex_beliefs["clone (no tricks)"]["top_pick"]["mean"],
+            "victim_top_pick_all_tricks": ex_beliefs["all tricks"]["top_pick"]["mean"],
         },
         "honesty": {
             "source": "results/m6/variants.json",

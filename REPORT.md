@@ -16,7 +16,7 @@ The question for this project:
 
 The engine follows the official rules on figgie.com: a 40-card deck (12/10/10/8), $200 pot, $50 ante, 10 cards each, and the goal suit is the same colour as the 12-card suit. One card moves per trade, and **every quote in every suit is cancelled after any trade**. The page doesn't cover shorting or negative cash, so the engine forbids both. Trading runs for 240 discrete *ticks*. Each tick, the players act in a freshly shuffled order. Prices are whole dollars, and a new quote must beat the current best unless it replaces your own.
 
-The project has 89 tests, including one for each rule (ties, no shorting, crossing prices, clear-on-trade). A *property test* also plays 200 random games and checks after every action that cash plus pot, and the number of cards in each suit, never change. A further test proves agents can't see hidden information. Two games that differ only in hidden cards give a player the exact same view.
+The project has 103 tests, including one for each rule (ties, no shorting, crossing prices, clear-on-trade). A *property test* also plays 200 random games and checks after every action that cash plus pot, and the number of cards in each suit, never change. A further test proves agents can't see hidden information. Two games that differ only in hidden cards give a player the exact same view.
 
 ### 2.2 The agents
 
@@ -99,6 +99,27 @@ The value of each part is the full agent's profit minus the profit with only tha
 - **Against informed players**, reading them is worth over $5 a game. Skew costs money because Figgie scores average profit with no risk penalty, so shading quotes away from fair value just gives up edge.
 - **At the mixed table** (which contains a Random player), reading opponents *costs* $5.02. A diagnostic split (`results/m6/diag/`) shows why in accounting terms. With public info, MyAgent holds better cards (+$1.47 goal payouts, +$2.52 bonus) but makes **$9.00 less from trading**, mostly because the Random player loses $9.56 less. My guess is that sharper beliefs concentrate MyAgent's buying in one suit, so it harvests less from the random player's mispriced quotes. **I haven't proven this.** Skew and adverse-selection widening both help here, presumably because they protect against a counterparty whose trades are unpredictable.
 
+### 3.4 How exploitable is it? (`results/exploit/`, added after the held-out test)
+
+I built an **ExploiterAgent**: an exact copy of MyAgent (a test checks they play identically) plus tricks aimed at MyAgent's main weakness, which is that it believes prices. **Fake bid**: flash a $14 bid on the suit it thinks is worthless. **Fake offer**: flash a $1 offer on the suit it thinks is the goal. **Trust farming**: take prices at a small loss early on, so MyAgent rates it as informed. Each attack is paired against the trick-free clone on the same 10,000 development games:
+
+| Attack | A. Attacker's gain vs 3× MyAgent | B. MyAgent's profit change (victim) | C. Control: attacker vs 3× Counting |
+|---|---|---|---|
+| fake bid | −$5.09 [−$5.36, −$4.82] | +$1.24 [+$1.07, +$1.41] | −$4.76 [−$4.98, −$4.54] |
+| fake offer | −$6.57 [−$6.94, −$6.19] | +$1.77 [+$1.53, +$2.01] | −$6.50 [−$6.82, −$6.17] |
+| trust farming | −$0.04 [−$0.46, +$0.38] | −$0.38 [−$0.75, −$0.01] | +$0.85 [+$0.49, +$1.20] |
+| trust farming + fake bid | −$5.73 [−$6.21, −$5.25] | +$0.78 [+$0.39, +$1.17] | −$2.91 [−$3.31, −$2.51] |
+| all tricks | −$11.49 [−$12.05, −$10.92] | +$2.48 [+$2.04, +$2.91] | −$8.73 [−$9.22, −$8.24] |
+
+![exploit](results/exploit/explore.png)
+
+- **Spoofing backfires.** Quotes here are firm, so other players trade against the fakes. The spoofer buys worthless cards at $14 and sells goal cards at $1, and MyAgent ends up *richer*.
+- **The lies do work, a little.** With every trick on, MyAgent's top pick at the bell falls from 54.0% to 51.2% (`beliefs.json`, 2,000 games). The cost of the fake quotes is far larger than anything that dent gains.
+- **Trust farming isn't really deception.** It also helps against CountingAgents, who ignore quotes, so it's mostly a more aggressive trading style.
+- **Confirmation on fresh seeds (4,000,000,000+).** The attacker's best option (trust farming) earned it +$0.05 [−$0.38, +$0.47] per game and changed MyAgent's profit by −$0.47 [−$0.83, −$0.10]. That's a small nuisance, about 13% of MyAgent's edge, and it doesn't profit the attacker.
+
+**Caveat.** This result depends on quotes being firm. In a market where a fake quote can be pulled before anyone trades on it, MyAgent's "highest bid ever shown" memory would be easy to abuse. The defence would be to weight quotes that actually trade more heavily than quotes that are only shown.
+
 ## 4. What didn't work
 
 1. **Hand-made opponent likelihood (v1).** "A seller of hearts probably holds many hearts." In an exploratory run (recorded in the experiment log; that code was later replaced) this *reduced* belief accuracy against CountingAgents, and made it worse the more weight it got. The buyer and seller of the same trade pull in opposite directions, and it ignored price.
@@ -115,6 +136,7 @@ The value of each part is the full agent's profit minus the profit with only tha
 - **29** settings tried in offline belief experiments, across 4 versions of the opponent model: 3 values of *w* for v1, 7 values of *w* for each of v2, v3a and v3b, 3 values of the adverse-selection boost, and 2 one-off analyses.
 - Never tuned, set once by judgment: spread base ($1), uncertainty factor (0.2), take edge ($0.50), skew γ (0.1), widening ($1 for 20 ticks), and Counting's ±$2 margin.
 - The final agent was fixed (full spec, git `b5ef6f3`) before the held-out set was touched. The held-out set was run **once**.
+- The counts above are as of the held-out test. The later attacker study (§3.4) added runs, bringing the ledger to 57 runs over 14 agents. It used its own seeds and doesn't touch the held-out result.
 
 ## 6. Limitations
 
@@ -128,7 +150,7 @@ The value of each part is the full agent's profit minus the profit with only tha
 ## 7. Reproduce it
 
 ```bash
-make setup && make check   # install, lint, type-check, 89 tests
+make setup && make check   # install, lint, type-check, 103 tests
 make m3 m4 fit m5          # baselines, calibration, opponent model, agent build
 uv run python -m figgie.analysis.m6 ablations
 uv run python -m figgie.analysis.m6 variants

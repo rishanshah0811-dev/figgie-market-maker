@@ -1,7 +1,13 @@
 {
-  "tournament_runs_logged": 33,
+  "tournament_runs_logged": 57,
   "distinct_hero_agent_specs": [
     "counting",
+    "exploit",
+    "exploit:spoof_bid=true",
+    "exploit:spoof_bid=true;spoof_offer=true;trust_farm=true",
+    "exploit:spoof_offer=true",
+    "exploit:trust_farm=true",
+    "exploit:trust_farm=true;spoof_bid=true",
     "my",
     "my_mm",
     "my_no_as",
@@ -10,7 +16,7 @@
     "my_public",
     "my_skew"
   ],
-  "n_distinct_hero_specs": 8,
+  "n_distinct_hero_specs": 14,
   "offline_experiments": [
     {
       "note": "public-info v1: heuristic likelihood (cards outside my hand)^w, made beliefs WORSE",

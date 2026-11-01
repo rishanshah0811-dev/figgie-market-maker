@@ -78,3 +78,7 @@ One line per term, in the order you meet them.
 - **Event-driven**: code that reacts to things as they happen (an order, a tick) rather than in a fixed sequence.
 - **Lock**: lets only one piece of code change shared state at a time.
 - **Race condition**: a bug where the result depends on which of two simultaneous updates happens first.
+- **Spoofing**: posting orders you don't intend to trade, to mislead others. Illegal on real exchanges.
+- **Firm quote**: a quote anyone can trade on while it's showing. It makes lying expensive.
+- **Exploitability**: how much a purpose-built opponent can take from your strategy.
+- **Control (experiment)**: a comparison case where the effect *shouldn't* happen, to check you're measuring what you think.
