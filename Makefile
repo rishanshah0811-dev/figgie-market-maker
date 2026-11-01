@@ -1,4 +1,4 @@
-.PHONY: setup check test lint fmt m3 m4 fit m5 beliefs
+.PHONY: setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
 
 setup:
 	uv sync
@@ -37,3 +37,11 @@ m5:
 # How much MyAgent learns from opponents (2,000 games per field).
 beliefs:
 	uv run python -m figgie.analysis.beliefs
+
+# Milestone 6: ablations on dev seeds, and the variant count. The held-out run
+# (python -m figgie.analysis.m6 final) is locked after its single use.
+ablations:
+	uv run python -m figgie.analysis.m6 ablations
+
+variants:
+	uv run python -m figgie.analysis.m6 variants

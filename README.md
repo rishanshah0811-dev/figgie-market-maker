@@ -3,7 +3,7 @@
 A simulator of [Figgie](https://figgie.com), Jane Street's card-trading game, plus a set of trading
 bots and one agent that infers the hidden deck from what it sees and makes markets around fair value.
 
-> Work in progress. Results, charts and the write-up will land here as milestones complete.
+**Headline (held-out test, 10,000 unseen games, run once):** MyAgent earns **+$3.65 per game** against three own-hand-only CountingAgents (95% CI [+$2.70, +$4.60]). In the same seat on the same deals it beats CountingAgent by **+$3.68** [+$3.04, +$4.33]. The full write-up is in [REPORT.md](REPORT.md).
 
 ## Setup and run
 
@@ -16,6 +16,8 @@ make m3      # baseline tournament: 10,000 games per matchup (~20s on 10 cores)
 make m4      # calibration of the Bayesian posterior (100,000 deals)
 make fit     # fit the opponent-reading model (~1 min)
 make m5      # every agent vs the previous ones, 10,000 games each (~3 min)
+make ablations   # switch off each part of MyAgent, two fields (~2 min)
+make variants    # count every variant and setting tried
 ```
 
 Run any lineup yourself:
@@ -24,7 +26,7 @@ Run any lineup yourself:
 uv run python -m figgie.sim match --lineup noise,random,random,random --games 10000
 ```
 
-## Results so far
+## Results
 
 Baseline sanity check (`results/m3/`, 10,000 games each, seeds 0–9,999, hero's profit per game, 95% CI):
 
@@ -75,6 +77,12 @@ Building MyAgent one piece at a time against 3 CountingAgents. These are paired 
 Reading opponents is where the edge comes from. Against 3 CountingAgents, MyAgent's top pick for the goal suit goes from 43.4% at the start of the round to 55.0% at the end (`results/m5/beliefs.json`). Inventory skew **costs** money here. Figgie is scored on average profit with no risk penalty, so shading quotes away from fair value just gives up edge. One honest wrinkle: against Noise traders, MyAgent (+13.48) earns slightly less than CountingAgent (+15.11).
 
 ![breakdown](results/m5/breakdown.png)
+
+### Ablations (`results/m6/ablations.json`, paired, 10,000 dev games each)
+
+![ablations](results/m6/ablations.png)
+
+What each part is worth depends on the opponents. Reading opponents earns +$5.19 a game against informed CountingAgents but costs $5.02 at a mixed table that includes a random trader. Inventory skew and adverse-selection awareness do the reverse. [REPORT.md](REPORT.md) digs into why.
 
 ## Layout
 

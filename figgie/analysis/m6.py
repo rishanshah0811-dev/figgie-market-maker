@@ -143,7 +143,7 @@ def plot_ablations(data: dict[str, object]) -> None:
     ax.set_title(
         "Ablations: switch off one part of MyAgent (10,000 games each)", loc="left", fontsize=11
     )
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.legend(frameon=False, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     fig.tight_layout()

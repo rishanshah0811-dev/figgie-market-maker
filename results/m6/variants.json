@@ -1,0 +1,114 @@
+{
+  "tournament_runs_logged": 33,
+  "distinct_hero_agent_specs": [
+    "counting",
+    "my",
+    "my_mm",
+    "my_no_as",
+    "my_no_public",
+    "my_no_skew",
+    "my_public",
+    "my_skew"
+  ],
+  "n_distinct_hero_specs": 8,
+  "offline_experiments": [
+    {
+      "note": "public-info v1: heuristic likelihood (cards outside my hand)^w, made beliefs WORSE",
+      "settings_tried": [
+        "w=0.5",
+        "w=1.0",
+        "w=2.0"
+      ]
+    },
+    {
+      "note": "public-info v2: per-trade naive Bayes (price bucket x aggressor), nearly uninformative",
+      "settings_tried": [
+        "w=0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.5",
+        "0.75",
+        "1.0"
+      ]
+    },
+    {
+      "note": "split trade info by aggressor type (informed vs noisy)",
+      "settings_tried": [
+        "1 analysis"
+      ]
+    },
+    {
+      "note": "quote information content (max bid / min offer) by type",
+      "settings_tried": [
+        "1 analysis"
+      ]
+    },
+    {
+      "note": "public-info v3a: reveal model, 2-type mixture",
+      "settings_tried": [
+        "w=0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.5",
+        "0.75",
+        "1.0"
+      ]
+    },
+    {
+      "note": "public-info v3b (FINAL): reveal model, 3-type mixture",
+      "settings_tried": [
+        "w=0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.5",
+        "0.75",
+        "1.0"
+      ]
+    },
+    {
+      "note": "adverse-selection informed boost",
+      "settings_tried": [
+        "as_boost=1.0",
+        "as_boost=0 (no AS)",
+        "as_boost=0.25"
+      ]
+    }
+  ],
+  "offline_settings_tried": 29,
+  "held_out_runs": 5,
+  "held_out_lineups": [
+    [
+      "my",
+      "counting",
+      "counting",
+      "counting"
+    ],
+    [
+      "counting",
+      "counting",
+      "counting",
+      "counting"
+    ],
+    [
+      "my",
+      "noise",
+      "noise",
+      "noise"
+    ],
+    [
+      "my",
+      "random",
+      "random",
+      "random"
+    ],
+    [
+      "my",
+      "counting",
+      "noise",
+      "random"
+    ]
+  ]
+}

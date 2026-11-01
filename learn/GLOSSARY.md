@@ -68,3 +68,8 @@ One line per term, in the order you meet them.
 - **Overfitting**: tuning so closely to your test data that results won't hold on new data.
 - **Paired comparison**: comparing two strategies on the *same* games, so card luck cancels out.
 - **Ablation**: switching off one part of a system to measure how much it contributes.
+- **Development set**: the games you're allowed to look at while building and tuning.
+- **Held-out set**: games locked away and used once, at the end, to check the final result is real.
+- **p-hacking**: trying many things until one looks significant by luck. Disclosing every try guards against it.
+- **Selection bias (winner's curse)**: the best of many tries looks better than it really is. Expect it to shrink on held-out data.
+- **Lock file**: a file the code writes so a one-time step can't quietly run again.

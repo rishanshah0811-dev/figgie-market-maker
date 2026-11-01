@@ -1,0 +1,8 @@
+{
+  "started": "2026-11-01T12:15:13+00:00",
+  "base_seed": 1000000000,
+  "games": 10000,
+  "agent": "my (full spec, defaults as committed)",
+  "git_commit": "b5ef6f3eaf64799ae212ba25c4d1a00df40b00ab",
+  "working_tree_clean": true
+}
