@@ -6,3 +6,5 @@ __pycache__/
 .ruff_cache/
 .hypothesis/
 results/tmp/
+# Per-game files are large; regenerate exactly with make m3 (seeded)
+results/**/*.games.csv

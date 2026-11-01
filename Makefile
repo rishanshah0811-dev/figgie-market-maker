@@ -1,4 +1,4 @@
-.PHONY: setup check test lint fmt
+.PHONY: setup check test lint fmt m3
 
 setup:
 	uv sync
@@ -16,3 +16,7 @@ check: lint test
 fmt:
 	uv run ruff format .
 	uv run ruff check --fix .
+
+# Milestone 3: baselines. 10,000 games per matchup, dev seeds from 0.
+m3:
+	uv run python -m figgie.sim roundrobin --agents random,noise --games 10000 --seed 0 --out results/m3

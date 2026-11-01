@@ -77,7 +77,7 @@ class Game:
         self.rejections = 0
 
     @classmethod
-    def new(cls, config: GameConfig, seed: int) -> Game:
+    def new(cls, config: GameConfig, seed: int | np.random.SeedSequence) -> Game:
         layout, hands = deal(config, np.random.default_rng(seed))
         return cls(config, layout, hands)
 

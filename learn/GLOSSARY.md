@@ -26,3 +26,17 @@ One line per term, in the order you meet them.
 - **Invariant**: something that must always be true, e.g. "total money never changes".
 - **Property test**: a test that throws many random inputs at code and checks an invariant every time.
 - **Tick**: one small step of simulated time. 240 ticks stands in for 4 minutes.
+- **Agent / bot**: a program that plays the game. It sees an Observation and returns actions.
+- **Observation**: what one player is allowed to see: own hand and cash, the book, past trades.
+- **Baseline**: a simple strategy you compare against. If you can't beat it, you have nothing.
+- **Simulator**: code that plays many games automatically.
+- **Lineup / matchup**: which agents sit at the table. Position 0 is the "hero" we're measuring.
+- **Seat rotation**: moving everyone round one seat each game so nobody gets a lucky seat.
+- **Mean (x̄)**: the average.
+- **Standard deviation (s)**: how much individual results typically swing from the average.
+- **Standard error**: s / √n. How much the *average* would swing if you redid the experiment.
+- **Confidence interval (95%)**: a range built so that 95% of the time it contains the true average.
+- **Bootstrap**: estimating uncertainty by resampling your own data many times.
+- **Edge**: the gap between the price you trade at and what the thing is really worth.
+- **Fair value**: your best estimate of what something is worth. An average Figgie card is $5.
+- **Parallel processing**: splitting work across several CPU cores so it finishes faster.

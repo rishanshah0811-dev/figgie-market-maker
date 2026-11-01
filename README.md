@@ -12,7 +12,27 @@ Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 ```bash
 make setup   # install dependencies into .venv
 make check   # lint + type check + all tests
+make m3      # baseline tournament: 10,000 games per matchup (~20s on 10 cores)
 ```
+
+Run any lineup yourself:
+
+```bash
+uv run python -m figgie.sim match --lineup noise,random,random,random --games 10000
+```
+
+## Results so far
+
+Baseline sanity check (`results/m3/`, 10,000 games each, seeds 0–9,999, hero's profit per game, 95% CI):
+
+| Hero vs field | Mean profit | 95% CI | Win rate |
+|---|---|---|---|
+| Random vs 3× Random | +$0.56 | [−$0.66, +$1.77] | 24.9% |
+| Noise vs 3× Noise | +$0.74 | [−$0.33, +$1.82] | 25.6% |
+| Noise vs 3× Random | +$53.53 | [+$52.58, +$54.47] | 44.6% |
+| Random vs 3× Noise | −$64.44 | [−$65.67, −$63.20] | 12.9% |
+
+Self-play averages ≈ $0, as it must in a zero-sum game, which confirms the simulator isn't biased.
 
 ## Layout
 
