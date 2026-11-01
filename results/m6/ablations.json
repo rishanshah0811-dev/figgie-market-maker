@@ -1,0 +1,112 @@
+{
+  "games": 10000,
+  "base_seed": 0,
+  "fields": {
+    "3x counting": [
+      {
+        "agent": "my",
+        "desc": "full MyAgent",
+        "profit": {
+          "mean": 3.9096,
+          "low": 2.9650730272999852,
+          "high": 4.854126972700015
+        }
+      },
+      {
+        "agent": "my_no_public",
+        "desc": "without public info",
+        "profit": {
+          "mean": -1.2788,
+          "low": -2.257878740139666,
+          "high": -0.29972125986033415
+        },
+        "value_of_part": {
+          "mean": 5.1884,
+          "low": 4.553603941613345,
+          "high": 5.823196058386654
+        }
+      },
+      {
+        "agent": "my_no_skew",
+        "desc": "without inventory skew",
+        "profit": {
+          "mean": 4.5257,
+          "low": 3.5613156904968144,
+          "high": 5.490084309503184
+        },
+        "value_of_part": {
+          "mean": -0.6161,
+          "low": -0.9781706815363447,
+          "high": -0.2540293184636553
+        }
+      },
+      {
+        "agent": "my_no_as",
+        "desc": "without adverse selection",
+        "profit": {
+          "mean": 3.5932,
+          "low": 2.642465731142501,
+          "high": 4.543934268857499
+        },
+        "value_of_part": {
+          "mean": 0.3164,
+          "low": 0.09091985698666194,
+          "high": 0.5418801430133381
+        }
+      }
+    ],
+    "mixed (counting + noise + random)": [
+      {
+        "agent": "my",
+        "desc": "full MyAgent",
+        "profit": {
+          "mean": 73.0835,
+          "low": 71.91390518742526,
+          "high": 74.25309481257474
+        }
+      },
+      {
+        "agent": "my_no_public",
+        "desc": "without public info",
+        "profit": {
+          "mean": 78.1035,
+          "low": 76.93183914484322,
+          "high": 79.27516085515677
+        },
+        "value_of_part": {
+          "mean": -5.02,
+          "low": -6.156785599820231,
+          "high": -3.883214400179768
+        }
+      },
+      {
+        "agent": "my_no_skew",
+        "desc": "without inventory skew",
+        "profit": {
+          "mean": 70.9444,
+          "low": 69.76010678167388,
+          "high": 72.12869321832612
+        },
+        "value_of_part": {
+          "mean": 2.1391,
+          "low": 1.1710988730905867,
+          "high": 3.1071011269094133
+        }
+      },
+      {
+        "agent": "my_no_as",
+        "desc": "without adverse selection",
+        "profit": {
+          "mean": 69.6422,
+          "low": 68.46529495277416,
+          "high": 70.81910504722585
+        },
+        "value_of_part": {
+          "mean": 3.4413,
+          "low": 2.5833308359200036,
+          "high": 4.2992691640799965
+        }
+      }
+    ]
+  }
+}
