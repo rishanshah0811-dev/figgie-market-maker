@@ -21,7 +21,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from figgie.agents.base import Agent
-from figgie.engine import Game, GameConfig
+from figgie.engine import Game, GameConfig, Trade
 
 MAX_ACTIONS_PER_TURN = 8
 
@@ -38,6 +38,7 @@ class GameResult:
     goal_count: int
     n_trades: int
     rejections: int
+    trades: tuple[Trade, ...] = ()  # only filled when keep_trades=True
 
 
 def play_game(
@@ -45,6 +46,7 @@ def play_game(
     agents: Sequence[Agent],
     seed: int,
     max_actions: int = MAX_ACTIONS_PER_TURN,
+    keep_trades: bool = False,
 ) -> GameResult:
     if len(agents) != config.n_players:
         raise ValueError("need one agent per seat")
@@ -73,4 +75,5 @@ def play_game(
         goal_count=s.layout.goal_count,
         n_trades=len(game.trades),
         rejections=game.rejections,
+        trades=tuple(game.trades) if keep_trades else (),
     )

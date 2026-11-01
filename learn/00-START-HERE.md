@@ -10,7 +10,7 @@ We build a computer version of Figgie, a card-trading game from Jane Street. Fir
 2. [02 · The engine: books, trades and settlement](02-the-engine.md)
 3. [03 · Simulating thousands of games, and how sure we are](03-simulation-and-confidence.md)
 4. [04 · Bayesian inference: guessing the deck from your hand](04-bayesian-inference.md)
-5. *(coming)* 05 · Fair value and market making
+5. [05 · Fair value and market making](05-fair-value-and-market-making.md)
 6. *(coming)* 06 · Ablations and honest evaluation
 
 Look up any word in the [Glossary](GLOSSARY.md).

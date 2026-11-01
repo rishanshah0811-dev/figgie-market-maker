@@ -8,17 +8,23 @@ Command line entry point.
 
 Every run writes a per-game CSV and a summary JSON into --out, so every
 number we ever quote can be traced back to a file the code produced.
+
+Every run, including quick probes, is also appended to
+results/experiment_log.jsonl. That's our honesty ledger: it counts how many
+variants and parameter settings were tried before picking the final agent.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import time
 from pathlib import Path
 
 from figgie.analysis.stats import summarize
 from figgie.engine import GameConfig
+from figgie.sim.ledger import record_run
 from figgie.sim.tournament import run_matchup, save_csv, save_json
 
 
@@ -33,9 +39,19 @@ def _run(lineup: list[str], args: argparse.Namespace, out: Path) -> None:
         if len(set(lineup)) > 1
         else lineup[0] + "_self"
     )
+    tag = re.sub(r"[^A-Za-z0-9_.=-]+", "_", tag)
     save_csv(res, out / f"{tag}.games.csv")
     save_json(
         {**s.to_dict(), "seconds": round(secs, 2), "base_seed": args.seed}, out / f"{tag}.json"
+    )
+    record_run(
+        lineup,
+        res.n_games,
+        args.seed,
+        s.profit.mean,
+        (s.profit.low, s.profit.high),
+        out=str(out),
+        note=args.note,
     )
     print(
         f"{' '.join(lineup):40s} games={res.n_games} hero profit {s.profit}  "
@@ -54,6 +70,7 @@ def main() -> None:
         p.add_argument("--ticks", type=int, default=240)
         p.add_argument("--workers", type=int, default=os.cpu_count() or 1)
         p.add_argument("--out", type=Path, default=Path("results"))
+        p.add_argument("--note", default="")
     sub.choices["match"].add_argument("--lineup", required=True)
     sub.choices["roundrobin"].add_argument("--agents", required=True)
     sub.choices["roundrobin"].add_argument("--players", type=int, default=4)

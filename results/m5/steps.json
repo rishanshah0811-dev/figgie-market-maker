@@ -1,0 +1,74 @@
+{
+  "steps": [
+    {
+      "agent": "counting",
+      "step": "CountingAgent (own hand only)",
+      "profit": {
+        "mean": -0.0404,
+        "low": -1.0496960754360616,
+        "high": 0.9688960754360616
+      }
+    },
+    {
+      "agent": "my_mm",
+      "step": "1. + market making",
+      "profit": {
+        "mean": -0.3382,
+        "low": -1.349882046007587,
+        "high": 0.673482046007587
+      },
+      "gain_vs_previous": {
+        "mean": -0.2978,
+        "low": -0.45959562608635846,
+        "high": -0.13600437391364156
+      }
+    },
+    {
+      "agent": "my_public",
+      "step": "2. + public info",
+      "profit": {
+        "mean": 4.1793,
+        "low": 3.201674728766969,
+        "high": 5.15692527123303
+      },
+      "gain_vs_previous": {
+        "mean": 4.5175,
+        "low": 3.8856655446992616,
+        "high": 5.149334455300739
+      }
+    },
+    {
+      "agent": "my_skew",
+      "step": "3. + inventory skew",
+      "profit": {
+        "mean": 3.5932,
+        "low": 2.642465731142501,
+        "high": 4.543934268857499
+      },
+      "gain_vs_previous": {
+        "mean": -0.5861,
+        "low": -0.966072759571587,
+        "high": -0.2061272404284129
+      }
+    },
+    {
+      "agent": "my",
+      "step": "4. + adverse selection (MyAgent)",
+      "profit": {
+        "mean": 3.9096,
+        "low": 2.9650730272999852,
+        "high": 4.854126972700015
+      },
+      "gain_vs_previous": {
+        "mean": 0.3164,
+        "low": 0.09091985698666194,
+        "high": 0.5418801430133381
+      }
+    }
+  ],
+  "my_minus_counting_selfplay": {
+    "mean": 3.95,
+    "low": 3.3029103877264623,
+    "high": 4.597089612273538
+  }
+}

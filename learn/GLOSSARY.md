@@ -52,3 +52,19 @@ One line per term, in the order you meet them.
 - **Brier score**: average of (prediction − outcome)². Lower is better. Guessing 25% everywhere scores 0.1875.
 - **Log loss**: average of −log(probability you gave the true answer). Punishes confident mistakes hard.
 - **Wilson interval**: a confidence interval for a proportion that never goes below 0 or above 1.
+- **Marginal value**: what *one more* unit is worth given what you already hold.
+- **Market making**: always quoting both a bid and an offer, earning the spread between them.
+- **Market maker**: a trader whose job is to provide those two-sided quotes.
+- **Taking / crossing**: accepting someone else's quote (hitting a bid or lifting an offer).
+- **Aggressor**: the side of a trade who took the other's resting quote.
+- **Inventory**: what you currently hold.
+- **Inventory skew**: shading both your prices down when you hold too much (up when too little).
+- **Avellaneda–Stoikov**: a famous market-making model. Reservation price = fair value − inventory × risk aversion × variance × time left.
+- **Adverse selection**: you tend to trade with people who know more than you, so fills are bad news.
+- **Picked off**: someone trades against your stale or wrong quote.
+- **Naive Bayes**: multiplying evidence together as if each piece were independent.
+- **Mixture model**: averaging over possibilities you can't observe (e.g., "is this player informed or noisy?").
+- **Tempering (w)**: raising a likelihood to a power below 1 so correlated evidence doesn't make you overconfident.
+- **Overfitting**: tuning so closely to your test data that results won't hold on new data.
+- **Paired comparison**: comparing two strategies on the *same* games, so card luck cancels out.
+- **Ablation**: switching off one part of a system to measure how much it contributes.

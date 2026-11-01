@@ -1,4 +1,4 @@
-.PHONY: setup check test lint fmt m3 m4
+.PHONY: setup check test lint fmt m3 m4 fit m5 beliefs
 
 setup:
 	uv sync
@@ -25,3 +25,15 @@ m3:
 m4:
 	uv run python -m figgie.analysis.calibration --players 4
 	uv run python -m figgie.analysis.calibration --players 5
+
+# Fit the opponent-reading model (practice seeds 2e9+, tuning seeds 3e9+). ~1 min.
+fit:
+	uv run python -m figgie.analysis.fit_likelihood
+
+# Milestone 5: every agent vs the previous ones, 10,000 games each. ~3 min.
+m5:
+	uv run python -m figgie.analysis.m5
+
+# How much MyAgent learns from opponents (2,000 games per field).
+beliefs:
+	uv run python -m figgie.analysis.beliefs

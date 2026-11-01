@@ -14,6 +14,8 @@ make setup   # install dependencies into .venv
 make check   # lint + type check + all tests
 make m3      # baseline tournament: 10,000 games per matchup (~20s on 10 cores)
 make m4      # calibration of the Bayesian posterior (100,000 deals)
+make fit     # fit the opponent-reading model (~1 min)
+make m5      # every agent vs the previous ones, 10,000 games each (~3 min)
 ```
 
 Run any lineup yourself:
@@ -47,6 +49,32 @@ With 12 possible layouts, `figgie/agents/inference.py` computes the exact poster
 | 5 | 0.1793 | 1.3240 | 36.9% |
 
 Your own hand is a weak signal (the top pick is right 38.4% of the time against 25% by chance), so the rest of the edge has to come from reading other players' trades.
+
+### Agents vs agents (`results/m5/`, 10,000 games per matchup, dev seeds 0–9,999)
+
+| Hero vs field | Profit per game | 95% CI | Win rate |
+|---|---|---|---|
+| CountingAgent vs 3× Noise | +15.11 | [+13.81, +16.41] | 44.4% |
+| CountingAgent vs 3× Random | +168.09 | [+166.78, +169.40] | 95.1% |
+| MyAgent vs 3× Counting | +3.91 | [+2.97, +4.85] | 25.8% |
+| MyAgent vs 3× Noise | +13.48 | [+12.22, +14.75] | 43.1% |
+| MyAgent vs 3× Random | +208.71 | [+207.40, +210.02] | 98.2% |
+| MyAgent vs Counting + Noise + Random | +73.08 | [+71.91, +74.25] | 45.8% |
+
+Building MyAgent one piece at a time against 3 CountingAgents. These are paired differences: every step plays the same 10,000 deals.
+
+![steps](results/m5/steps.png)
+
+| Step added | Gain vs previous step |
+|---|---|
+| Market making (uncertainty-scaled spread) | -0.30 [-0.46, -0.14] |
+| Public info (reading opponents' prices) | +4.52 [+3.89, +5.15] |
+| Inventory skew (Avellaneda–Stoikov) | -0.59 [-0.97, -0.21] |
+| Adverse-selection awareness | +0.32 [+0.09, +0.54] |
+
+Reading opponents is where the edge comes from. Against 3 CountingAgents, MyAgent's top pick for the goal suit goes from 43.4% at the start of the round to 55.0% at the end (`results/m5/beliefs.json`). Inventory skew **costs** money here. Figgie is scored on average profit with no risk penalty, so shading quotes away from fair value just gives up edge. One honest wrinkle: against Noise traders, MyAgent (+13.48) earns slightly less than CountingAgent (+15.11).
+
+![breakdown](results/m5/breakdown.png)
 
 ## Layout
 
