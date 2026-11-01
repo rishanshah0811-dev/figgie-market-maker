@@ -271,7 +271,7 @@ function money(x) {
 function showReveal(r) {
   const goal = SUITS[r.goal];
   const long = SUITS[r.long];
-  $("reveal-title").innerHTML = `${goal.sym} <em>${goal.name}</em> was the goal.`;
+  $("reveal-title").innerHTML = `<span class="${goal.red ? "suit-red" : ""}">${goal.sym}</span> <em>${goal.name}</em> was the goal.`;
   $("flips").innerHTML = r.counts
     .map((n, i) => {
       const s = SUITS[i];

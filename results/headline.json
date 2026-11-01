@@ -1,0 +1,85 @@
+{
+  "held_out": {
+    "source": "results/m6/final/final.json",
+    "games": 10000,
+    "my_vs_3_counting": {
+      "mean": 3.6494,
+      "low": 2.6978880170087196,
+      "high": 4.60091198299128
+    },
+    "my_vs_3_counting_bootstrap": {
+      "mean": 3.6494,
+      "low": 2.694665,
+      "high": 4.580512499999999
+    },
+    "my_minus_counting_paired": {
+      "mean": 3.6846,
+      "low": 3.0435001500578434,
+      "high": 4.325699849942157
+    },
+    "my_vs_mixed_table": {
+      "mean": 74.0369,
+      "low": 72.85551694079582,
+      "high": 75.21828305920418
+    },
+    "profit_std_vs_counting": 48.54742181472138
+  },
+  "calibration": {
+    "source": "results/m4/calibration_4p.json",
+    "deals": 100000,
+    "brier": 0.17686689053539395,
+    "brier_prior": 0.1875,
+    "top_pick_accuracy": 0.38429
+  },
+  "reading_opponents": {
+    "source": "results/m5/beliefs.json",
+    "games": 2000,
+    "top_pick_start": 0.434,
+    "top_pick_end": 0.5505
+  },
+  "ablations": {
+    "source": "results/m6/ablations.json",
+    "public_info_vs_counting": {
+      "mean": 5.1884,
+      "low": 4.553603941613345,
+      "high": 5.823196058386654
+    },
+    "public_info_vs_mixed": {
+      "mean": -5.02,
+      "low": -6.156785599820231,
+      "high": -3.883214400179768
+    },
+    "skew_vs_counting": {
+      "mean": -0.6161,
+      "low": -0.9781706815363447,
+      "high": -0.2540293184636553
+    },
+    "skew_vs_mixed": {
+      "mean": 2.1391,
+      "low": 1.1710988730905867,
+      "high": 3.1071011269094133
+    },
+    "adverse_selection_vs_counting": {
+      "mean": 0.3164,
+      "low": 0.09091985698666194,
+      "high": 0.5418801430133381
+    },
+    "adverse_selection_vs_mixed": {
+      "mean": 3.4413,
+      "low": 2.5833308359200036,
+      "high": 4.2992691640799965
+    }
+  },
+  "honesty": {
+    "source": "results/m6/variants.json",
+    "tournament_runs_logged": 33,
+    "distinct_hero_agents": 8,
+    "offline_settings_tried": 29,
+    "held_out_runs": 5
+  },
+  "scale": {
+    "source": "results/experiment_log.jsonl + results/m3/*.json",
+    "tournament_games_simulated": 306000,
+    "tests": 94
+  }
+}

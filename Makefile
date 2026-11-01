@@ -1,4 +1,4 @@
-.PHONY: web setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
+.PHONY: headline screenshots web setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
 
 setup:
 	uv sync
@@ -49,3 +49,11 @@ variants:
 # Play against the bots in your browser: http://localhost:8000
 web:
 	uv run uvicorn web.server:app --port 8000
+
+# Gather every quoted number (README, CV) into results/headline.json.
+headline:
+	uv run python -m figgie.analysis.headline
+
+# Regenerate docs/img screenshots from a real round (needs Google Chrome).
+screenshots:
+	uv run python scripts/screenshots.py
