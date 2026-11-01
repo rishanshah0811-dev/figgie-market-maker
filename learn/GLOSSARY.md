@@ -73,3 +73,8 @@ One line per term, in the order you meet them.
 - **p-hacking**: trying many things until one looks significant by luck. Disclosing every try guards against it.
 - **Selection bias (winner's curse)**: the best of many tries looks better than it really is. Expect it to shrink on held-out data.
 - **Lock file**: a file the code writes so a one-time step can't quietly run again.
+- **Server**: the program that runs the game and talks to browsers.
+- **WebSocket**: an always-open, two-way connection, so the server can push updates instantly.
+- **Event-driven**: code that reacts to things as they happen (an order, a tick) rather than in a fixed sequence.
+- **Lock**: lets only one piece of code change shared state at a time.
+- **Race condition**: a bug where the result depends on which of two simultaneous updates happens first.

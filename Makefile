@@ -1,4 +1,4 @@
-.PHONY: setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
+.PHONY: web setup check test lint fmt m3 m4 fit m5 beliefs ablations variants
 
 setup:
 	uv sync
@@ -45,3 +45,7 @@ ablations:
 
 variants:
 	uv run python -m figgie.analysis.m6 variants
+
+# Play against the bots in your browser: http://localhost:8000
+web:
+	uv run uvicorn web.server:app --port 8000

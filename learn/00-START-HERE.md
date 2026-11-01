@@ -12,6 +12,7 @@ We build a computer version of Figgie, a card-trading game from Jane Street. Fir
 4. [04 · Bayesian inference: guessing the deck from your hand](04-bayesian-inference.md)
 5. [05 · Fair value and market making](05-fair-value-and-market-making.md)
 6. [06 · Ablations and honest evaluation](06-ablations-and-honest-evaluation.md)
+7. [07 · The web demo: playing against the bot live](07-the-web-demo.md)
 
 The full write-up of results is [REPORT.md](../REPORT.md).
 

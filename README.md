@@ -5,6 +5,15 @@ bots and one agent that infers the hidden deck from what it sees and makes marke
 
 **Headline (held-out test, 10,000 unseen games, run once):** MyAgent earns **+$3.65 per game** against three own-hand-only CountingAgents (95% CI [+$2.70, +$4.60]). In the same seat on the same deals it beats CountingAgent by **+$3.68** [+$3.04, +$4.33]. The full write-up is in [REPORT.md](REPORT.md).
 
+## Play it
+
+```bash
+make setup
+make web     # then open http://localhost:8000
+```
+
+You take one seat against **MyAgent**, a **CountingAgent** and a **Noise** trader. Bid, offer, lift or hit with the buttons, or type quick orders (`b c 7`, `a s 3`, `lift h`, `hit d`, `x` to cancel all). At the bell you see the layout, everyone's payout, MyAgent's probability for each suit over the round, and how much it trusted each player. Open `http://localhost:8000/?seed=123` to replay a particular deal (the reveal shows each deal's number).
+
 ## Setup and run
 
 Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
@@ -92,5 +101,5 @@ What each part is worth depends on the opponents. Reading opponents earns +$5.19
 | `figgie/agents/` | Bots. Each sees only what a real player would see. |
 | `figgie/sim/` | Runs many games and tournaments in parallel. |
 | `figgie/analysis/` | Statistics, charts and the report. |
-| `web/` | Play against the bots in your browser. |
+| `web/` | FastAPI + WebSocket server (`server.py`), round logic (`session.py`) and the page (`static/`). |
 | `learn/` | Plain-English lessons on everything here. Start at `learn/00-START-HERE.md`. |

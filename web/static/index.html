@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figgie · Night Pit</title>
+  <meta name="description" content="Play Figgie against a Bayesian market-making bot, then see what it was thinking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <h1><em>Figgie</em></h1>
+      <p class="sub" id="lineup">you · MyAgent · Counter · Noise</p>
+    </div>
+    <div class="clock" aria-live="off">
+      <span class="clock-label">bell in</span>
+      <span class="clock-time mono" id="clock">--:--</span>
+      <div class="clock-bar"><div id="clock-fill"></div></div>
+    </div>
+    <div class="wallet">
+      <span class="clock-label">cash</span>
+      <span class="mono cash" id="cash">$—</span>
+      <span class="mono pnl" id="pnl"></span>
+    </div>
+  </header>
+
+  <main class="pit" id="pit">
+    <!-- four suit pillars are built by app.js -->
+  </main>
+
+  <aside class="side">
+    <section class="players" aria-label="Players">
+      <h2>At the table</h2>
+      <ol id="players"></ol>
+    </section>
+    <section class="tape-wrap" aria-label="Trades">
+      <h2>Tape <span class="mono dim" id="ntrades"></span></h2>
+      <ol class="tape" id="tape"></ol>
+    </section>
+  </aside>
+
+  <form class="cmd" id="cmd" autocomplete="off">
+    <label for="cmd-input" class="dim">quick&nbsp;order</label>
+    <input id="cmd-input" class="mono" placeholder="b c 7 · a s 3 · lift h · hit d · x"
+           aria-describedby="cmd-help">
+    <span id="cmd-help" class="dim small">b = bid, a = offer, lift / hit = take, x = cancel all. Press <kbd>/</kbd> to focus.</span>
+  </form>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Start screen -->
+  <section class="overlay" id="intro">
+    <div class="sheet intro">
+      <p class="eyebrow">Jane Street's trading game</p>
+      <h2 class="display">Find the <em>goal suit</em><br>before they do.</h2>
+      <ol class="rules">
+        <li>40 cards: one suit has <b>12</b>, two have <b>10</b>, one has <b>8</b>. Nobody knows which.</li>
+        <li>The <b>goal suit</b> is the same colour as the 12-card suit. Each goal card pays <b>$10</b>.</li>
+        <li>Most goal cards at the bell takes the rest of the $200 pot.</li>
+        <li>Any trade wipes every quote on the table.</li>
+      </ol>
+      <div class="intro-row">
+        <label class="dim small" for="length">Round</label>
+        <select id="length" class="mono">
+          <option value="240,0.25">1 minute</option>
+          <option value="240,0.5" selected>2 minutes</option>
+          <option value="240,1">4 minutes (official)</option>
+        </select>
+        <button class="btn brass" id="start" type="button">Deal me in</button>
+      </div>
+      <p class="dim small">You sit across from <b>MyAgent</b>, a Bayesian market maker. When the bell rings you'll see what it believed, and when it changed its mind.</p>
+    </div>
+  </section>
+
+  <!-- Reveal -->
+  <section class="overlay hidden" id="reveal" aria-live="polite">
+    <div class="sheet reveal">
+      <p class="eyebrow">The bell</p>
+      <h2 class="display" id="reveal-title"></h2>
+      <div class="flip-row" id="flips"></div>
+      <div class="reveal-grid">
+        <div>
+          <h3>Payouts</h3>
+          <table class="payouts mono" id="payouts"></table>
+        </div>
+        <div>
+          <h3 id="mind-title">Inside MyAgent's head</h3>
+          <p class="dim small" id="mind-sub"></p>
+          <svg id="chart" viewBox="0 0 640 280" role="img" aria-label="MyAgent's probability that each suit is the goal, over time"></svg>
+          <div class="legend" id="legend"></div>
+          <p class="mind-note" id="mind-note"></p>
+          <div class="trust" id="trust"></div>
+        </div>
+      </div>
+      <div class="intro-row end">
+        <span class="dim small mono" id="seed"></span>
+        <button class="btn brass" id="again" type="button">Deal again</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
