@@ -6,6 +6,12 @@ A simulator of [Figgie](https://figgie.com), the card-trading game Jane Street i
 
 ![Playing against the bots](docs/img/table.jpg)
 
+## How this differs from Jane Street's practice bots
+
+Figgie.com has its own bots (Easy, Medium and Hard) that fill empty seats so people can practise. They play well and fast, but how they work isn't published. This project goes the other way: the bot *is* the point. Every part of its reasoning is open and explained, it shows after each round what it believed and why, and every claim is backed by statistics on hundreds of thousands of simulated games.
+
+One caveat: MyAgent has never played against Jane Street's bots, so this repo makes no claim about which is stronger. It shows that MyAgent beats simpler bots by a measured amount, and what each of its parts is worth.
+
 ## Play it
 
 Needs Python 3.11+ and [uv](https://docs.astral.sh/uv/).
